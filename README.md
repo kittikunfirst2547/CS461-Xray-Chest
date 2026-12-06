@@ -79,6 +79,12 @@
 3. Runtime → Run all
 4. ผลลัพธ์จะถูกบันทึกไว้ที่ `MyDrive/CS461_DATASET/outputs/` ได้แก่ `best_model.keras`, `model_config.json`, `results.csv`, `results_table.md` และ `figures/`
 
+หลังจากดาวน์โหลดโฟลเดอร์ `outputs/` มาแล้ว ให้เติมตัวเลขในรายงานและ README อัตโนมัติด้วยคำสั่ง
+
+```bash
+python scripts/fill_report.py path/to/outputs
+```
+
 ### 2. Web App
 
 ต้องใช้ **Python 3.10–3.12** (TensorFlow ยังไม่รองรับ Python เวอร์ชันใหม่กว่านี้)
