@@ -1,0 +1,7 @@
+# Web app (use Python 3.10–3.12, tested with 3.12 + TensorFlow 2.22)
+tensorflow>=2.16
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pillow>=10.0
+numpy>=1.26

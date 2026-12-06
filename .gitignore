@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Model files are ~95 MB: keep them on Google Drive (or Git LFS), not in plain git
+models/*.keras
+models/*.h5
+
+# Dataset
+chest_xray/
+*.zip
