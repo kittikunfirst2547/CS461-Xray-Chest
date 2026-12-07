@@ -100,7 +100,7 @@ python scripts/fill_report.py path/to/outputs
 
 ต้องใช้ **Python 3.10–3.12** (TensorFlow ยังไม่รองรับ Python เวอร์ชันใหม่กว่านี้)
 
-ไฟล์โมเดล (`best_model.keras` ขนาดประมาณ 95 MB) ใหญ่เกินกว่าจะเก็บใน git ให้ดาวน์โหลดจาก ⟨ลิงก์ Google Drive ของโมเดล⟩ แล้วนำไปวางใน `models/` คู่กับ `model_config.json`
+ไฟล์โมเดล (`best_model.keras` ขนาดประมาณ 95 MB) ใหญ่เกินกว่าจะเก็บใน git ให้ดาวน์โหลดจาก [Google Drive](https://drive.google.com/drive/folders/1_6RubN9wHtovWb8lWj6tCmRBoc9bUgKL?usp=sharing) แล้วนำไปวางใน `models/` คู่กับ `model_config.json`
 
 ```bash
 python -m venv .venv
