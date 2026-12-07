@@ -1,7 +1,7 @@
 # Pneumonia Chest X-ray Screening with Deep Learning
 
 **CS461 Final Project: AI for Business Solutions** · Track 1.3 Medical Image Anomaly Detector
-**สมาชิก:** ⟨ชื่อ–รหัส⟩ · **GitHub:** ⟨ลิงก์ repo⟩ · **Demo:** ⟨ลิงก์วิดีโอ/แอป⟩
+**สมาชิก:** ⟨ชื่อ–รหัส⟩ · **GitHub:** https://github.com/kittikunfirst2547/CS461-Xray-Chest · **Demo:** ⟨ลิงก์วิดีโอ/แอป⟩
 
 > **วิธีใช้ไฟล์นี้:** ช่อง ⟨…⟩ คือค่าที่ต้องเติมจากผลรัน notebook (`outputs/results_table.md`, `model_config.json`, `figures/`) ประโยคใน *[ตัวเอียงในวงเล็บเหลี่ยม]* เป็นแนวทางการเขียน ให้แก้ตามผลจริงแล้วลบออกก่อนส่ง เมื่อใส่รูปขนาดกลางประมาณ 4–5 รูป รายงานจะยาวประมาณ 4–5 หน้า A4
 
