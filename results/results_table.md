@@ -1,0 +1,9 @@
+| experiment                | note                                |   epochs_run |   train_min |   val_loss |   val_auc |   test_accuracy |   test_precision |   test_recall |   test_f1 |   test_auc |
+|:--------------------------|:------------------------------------|-------------:|------------:|-----------:|----------:|----------------:|-----------------:|--------------:|----------:|-----------:|
+| A_Adam_1e-3_baseline      | Baseline: Adam constant LR          |           15 |        11   |     0.0537 |    0.9975 |          0.7869 |           0.7466 |        0.9974 |    0.854  |     0.9408 |
+| B_SGD_momentum_1e-2       | Optimizer comparison                |           13 |         9.8 |     0.0594 |    0.9953 |          0.7901 |           0.7505 |        0.9949 |    0.8556 |     0.9062 |
+| C_Adam_1e-4               | Learning-rate comparison            |           15 |        12.2 |     0.1023 |    0.993  |          0.7901 |           0.7554 |        0.9821 |    0.854  |     0.9466 |
+| D_Adam_ExpDecay           | LR scheduling                       |           15 |        10.9 |     0.0706 |    0.9966 |          0.7949 |           0.7569 |        0.9897 |    0.8578 |     0.9483 |
+| E_Decay_CW_Dropout_L2_Aug | Regularization + imbalance handling |            8 |         6.7 |     0.1177 |    0.992  |          0.8413 |           0.8129 |        0.9692 |    0.8842 |     0.9462 |
+| F_FineTune_top30          | Fine-tune ResNet50 top layers       |            5 |         4.4 |     0.0768 |    0.9966 |          0.8365 |           0.7951 |        0.9949 |    0.8838 |     0.9433 |
+| G_CustomCNN_scratch       | CNN trained from scratch            |            5 |         4   |     1.1394 |    0.6215 |          0.625  |           0.625  |        1      |    0.7692 |     0.5048 |

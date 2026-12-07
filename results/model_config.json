@@ -1,0 +1,29 @@
+{
+  "model_name": "A_Adam_1e-3_baseline",
+  "class_names": [
+    "NORMAL",
+    "PNEUMONIA"
+  ],
+  "image_size": [
+    224,
+    224
+  ],
+  "preprocessing": "resnet50",
+  "threshold": 0.51,
+  "class_weight": {
+    "NORMAL": 1.926,
+    "PNEUMONIA": 0.675
+  },
+  "test_metrics": {
+    "threshold": 0.51,
+    "accuracy": 0.7868589743589743,
+    "precision": 0.746641074856046,
+    "recall": 0.9974358974358974,
+    "f1": 0.854006586169045,
+    "auc": 0.9579552925706771,
+    "tn": 102,
+    "fp": 132,
+    "fn": 1,
+    "tp": 389
+  }
+}

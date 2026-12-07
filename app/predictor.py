@@ -32,8 +32,16 @@ class Predictor:
         self.size = tuple(self.config["image_size"])
         self.threshold = float(self.config["threshold"])
 
+    def _load_for_model(self, data: bytes) -> np.ndarray:
+        """Decode + resize exactly like tf.keras.utils.image_dataset_from_directory did in training
+        (tf.io.decode_image, then bilinear tf.image.resize without antialiasing). PIL's resize
+        antialiases, which shifts the input distribution enough to change predictions."""
+        tf = self.tf
+        img = tf.io.decode_image(data, channels=3, expand_animations=False)
+        return tf.image.resize(img, self.size, method="bilinear").numpy()
+
     def _preprocess(self, rgb: np.ndarray) -> np.ndarray:
-        x = rgb[None].copy()
+        x = rgb[None].astype(np.float32)
         if self.config["preprocessing"] == "resnet50":
             from tensorflow.keras.applications.resnet50 import preprocess_input
             x = preprocess_input(x)
@@ -67,8 +75,8 @@ class Predictor:
         return float(score[0]), cam
 
     def predict(self, data: bytes) -> dict:
-        rgb = decode_image(data, self.size)
-        prob, cam = self._gradcam(self._preprocess(rgb))
+        rgb = decode_image(data, self.size)  # validates the upload; used for the overlay only
+        prob, cam = self._gradcam(self._preprocess(self._load_for_model(data)))
         is_pneumonia = prob >= self.threshold
         return {
             "label": self.config["class_names"][int(is_pneumonia)],

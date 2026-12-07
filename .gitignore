@@ -11,3 +11,6 @@ models/*.h5
 # Dataset
 chest_xray/
 *.zip
+
+# Local tool config
+.claude/

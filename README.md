@@ -47,14 +47,23 @@
 
 ## ผลลัพธ์
 
-ตารางเต็มอยู่ในไฟล์ `outputs/results_table.md` ที่ notebook สร้างขึ้น
+ผลจากการรันบน Colab (GPU T4) บน test set 624 ภาพ ตารางเต็มอยู่ที่ [`results/results_table.md`](results/results_table.md) และกราฟทั้งหมดอยู่ใน [`results/figures/`](results/figures/)
 
-| โมเดล | Accuracy | Precision | Recall | F1 | AUC |
-|---|---:|---:|---:|---:|---:|
-| A: Baseline (threshold 0.5) | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ |
-| ⟨โมเดลสุดท้าย⟩ (threshold ⟨…⟩) | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ |
+| ID | การตั้งค่า | Accuracy | Precision | Recall | F1 | AUC |
+|---|---|---:|---:|---:|---:|---:|
+| A | Adam 1e-3 (baseline) | 0.787 | 0.747 | **0.997** | 0.854 | 0.941 |
+| B | SGD + Momentum | 0.790 | 0.751 | 0.995 | 0.856 | 0.906 |
+| C | Adam 1e-4 | 0.790 | 0.755 | 0.982 | 0.854 | 0.947 |
+| D | Adam + LR decay | 0.795 | 0.757 | 0.990 | 0.858 | **0.948** |
+| E | + Class weight, Dropout, L2, Augmentation | **0.841** | **0.813** | 0.969 | **0.884** | 0.946 |
+| F | E + Fine-tune 30 ชั้นท้าย | 0.837 | 0.795 | 0.995 | **0.884** | 0.943 |
+| G | CNN ที่เทรนจากศูนย์ | 0.625 | 0.625 | 1.000 | 0.769 | 0.505 |
 
-<!-- ใส่รูปจาก outputs/figures/ เช่น ![Grad-CAM](docs/figures/08_gradcam.png) -->
+- โมเดลที่ deploy คือ **A** (เลือกด้วย validation AUC) ที่ threshold 0.51: พลาดผู้ป่วยเพียง 1 จาก 390 ราย (Recall 99.7%, AUC 0.958 จาก scikit-learn) แต่ส่งภาพปกติเข้าคิวด่วน 132 จาก 234 ภาพ
+- validation AUC ของทุก ResNet อยู่ที่ 0.99+ จนแยกไม่ออก ขณะที่บน test set โมเดล **E/F** ให้ accuracy และ precision ดีกว่าชัดเจน (รายละเอียดใน [docs/Final_Report.md](docs/Final_Report.md))
+
+![Grad-CAM](results/figures/08_gradcam.png)
+![Web App](results/figures/09_webapp_demo.jpg)
 
 ## โครงสร้าง repo
 
@@ -67,7 +76,9 @@
 │   └── static/index.html
 ├── models/              # ใส่ best_model.keras + model_config.json ที่นี่
 ├── tests/test_app.py    # ทดสอบ API ด้วยโมเดลจำลอง
-└── docs/                # Final report และโครงสไลด์
+├── results/             # ผลจาก Colab: ตารางผล, histories, model_config และกราฟ
+├── scripts/fill_report.py
+└── docs/                # รายงาน, สไลด์ (.pptx) และ template รายงาน (.docx)
 ```
 
 ## วิธีรัน
@@ -89,11 +100,12 @@ python scripts/fill_report.py path/to/outputs
 
 ต้องใช้ **Python 3.10–3.12** (TensorFlow ยังไม่รองรับ Python เวอร์ชันใหม่กว่านี้)
 
+ไฟล์โมเดล (`best_model.keras` ขนาดประมาณ 95 MB) ใหญ่เกินกว่าจะเก็บใน git ให้ดาวน์โหลดจาก ⟨ลิงก์ Google Drive ของโมเดล⟩ แล้วนำไปวางใน `models/` คู่กับ `model_config.json`
+
 ```bash
 python -m venv .venv
 .venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-# คัดลอก best_model.keras และ model_config.json ไปไว้ใน models/
 uvicorn app.main:app --reload
 ```
 
